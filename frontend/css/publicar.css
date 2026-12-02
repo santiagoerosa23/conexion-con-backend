@@ -1,0 +1,194 @@
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    display: block;
+    overflow: hidden;
+    background: #292929;
+}
+
+.publicar-container {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #292929;
+}
+
+.formulario-proyecto {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    padding: 2.5rem 2rem;
+    background-color: #292929;
+}
+
+.formulario-proyecto h1 {
+    margin-bottom: 1.8rem;
+    color: #BDBDBD;
+    font-size: 1.45rem;
+    font-weight: 400;
+}
+
+.formulario-proyecto label {
+    display: none;
+}
+
+.formulario-proyecto > input,
+.integrante input,
+.integrante select {
+    width: 100%;
+    height: 2.1rem;
+    padding: .3rem .5rem;
+    border: .0625rem solid #777777;
+    border-radius: .35rem;
+    background-color: transparent;
+    color: #FFFFFF;
+    font: inherit;
+    font-size: .8rem;
+}
+
+.recordatorio-integrantes {
+    margin: 0 0 .35rem;
+    color: #858585;
+    font-size: .68rem;
+}
+
+.formulario-proyecto input::placeholder,
+.integrante select {
+    color: #A7A7A7;
+}
+
+.integrante input[readonly] {
+    cursor: not-allowed;
+    background-color: rgba(255, 255, 255, .08);
+    opacity: .7;
+}
+
+.integrante select {
+    appearance: auto;
+}
+
+.integrante select option {
+    color: #111111;
+}
+
+.eliminar-integrante {
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    place-items: center;
+    min-height: 2.1rem;
+    padding: 0;
+    border: .0625rem solid #777777;
+    border-radius: .35rem;
+    background: transparent;
+    color: #FFB5B5;
+    cursor: pointer;
+    font: inherit;
+    font-size: .75rem;
+}
+
+.eliminar-integrante:hover {
+    border-color: #FFB5B5;
+}
+
+.integrante {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    margin-top: .3rem;
+}
+
+.integrante h3 {
+    color: #999999;
+    font-size: .72rem;
+    font-weight: 400;
+}
+
+.campos-integrante {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: .6rem;
+}
+
+.mensaje-formulario {
+    min-height: 1rem;
+    margin-top: .2rem;
+    color: #FFB5B5;
+    font-size: .75rem;
+}
+
+.acciones-proyecto {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: .125rem solid #777777;
+}
+
+.continuar-proyecto {
+    width: auto;
+    min-width: 10rem;
+    padding: .6rem 1rem;
+    border: .0625rem solid #555555;
+    border-radius: 2rem;
+    background: transparent;
+    color: #999999;
+    font-size: .95rem;
+}
+
+.volver-proyecto {
+    color: #999999;
+    text-decoration: none;
+    font-size: .95rem;
+}
+
+.volver-proyecto:hover {
+    color: #FFFFFF;
+}
+
+.vista-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    padding-left: 0;
+    background: linear-gradient(145deg, #44245e, #c50082);
+}
+
+.vista-logo img {
+    width: 72%;
+    max-width: 20rem;
+}
+
+@media (max-width: 37.5rem) {
+    .publicar-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    .formulario-proyecto {
+        padding: 1.25rem;
+    }
+
+    .vista-logo {
+        min-height: 17.5rem;
+        padding-left: 2rem;
+    }
+
+    .campos-integrante {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>TIC EXPERIENCE: SHOWCASE</title>
+</head>
+
+<body>
+    <nav class="horizontal">
+        <section class="nav-izquierda">
+            <a href="index.html" class="inicio-link">
+                <img src="/Assets/logo.png" alt="Logo" class="logo">
+            </a>
+            <section class="search-container horizontal">
+                <img src="/Assets/search.png" alt="Search Icon" class="search-icon">
+                <input type="text" placeholder="Busca un proyecto" class="search-input">
+            </section>
+        </section>
+        <section class="nav-derecha">
+            <a class="navbar-guest boton navbar" href="login.html">Iniciar sesión</a>
+            <a class="mis-proyectos boton navbar" href="/perfil.html" hidden>Mis proyectos</a>
+            <div class="dropdown navbar-profile" hidden>
+                <button type="button" class="login-btn">
+                    <img src="/Assets/perfil.svg?v=2" alt="Perfil de usuario" class="login-img">
+                </button>
+                <div class="dropdown-content">
+                    <div class="dropdown-header">
+                        <div class="usuario-icono-drpdw"></div>
+                        <div class="info-drpdw">
+                            <span class="nombre-usuario">Nombre de usuario</span>
+                            <span class="uduario-@">@nombredeusuario</span>
+                        </div>
+                    </div>
+                    <hr class="divisor-dropdown">
+                    <a href="/perfil.html" class="perfil-dropdown">Ver perfil</a>
+                    <a href="login.html" class="cerrar-sesion-dropdown">Cerrar sesión</a>
+                </div>
+            </div>
+        </section>
+    </nav>
+    <div class="info">
+        <h1 class="tituloProyecto-pestaña" id="tituloProyecto">Cargando proyecto…</h1>
+        <div class="colaboradores" id="colaboradores">
+        </div>
+    </div>
+    <div class="caja-proyecto">
+        <div class="contenido">
+            <div class="center">
+                <div class="vertical">
+                    <p class="texto" id="descripcion"></p>
+                    <div id="contenidoProyecto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="caja-comentarios">
+
+        <h3 class="comentarios-titulo">Comentarios</h3>
+        <div id="listaComentarios"></div>
+
+        <h3 class="comentarios-titulo">Comparte tu opinion</h3>
+        <form class="formulario-opinion" id="formularioOpinion">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombre">Nombre/Alias</label>
+                    <input type="text" id="nombre" name="nombre" required maxlength="20">
+                </div>
+                <div class="form-group" id="mailLabel">
+                    <label for="mail">Mail</label>
+                    <input type="email" id="mail" name="mail" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="contenido">Contenido</label>
+                <textarea id="contenido" name="contenido" rows="4" required minlength="5" maxlength="500"></textarea>
+            </div>
+            <div class="form-boton-container">
+                <button type="submit" class="boton enviar">Enviar a revisión</button>
+            </div>
+        </form>
+
+    </section>
+    <footer>
+        <section class="footer-left">
+            <img src="/Assets/logo.png" alt="Logo" class="logo-footer">
+        </section>
+
+        <section class="footer-right">
+            <a href="https://campus.ort.edu.ar/" target="_blank" class="ort-link">
+                <img src="/Assets/ort-logo.png" alt="ORT Logo" class="ort-logo">
+            </a>
+            <a href="https://www.instagram.com/ort.tic" target="_blank" class="instagram-link">
+                <img src="/Assets/Instagram.svg" alt="Instagram Logo" class="Instagram-logo">
+            </a>
+        </section>
+    </footer>
+    <script src="/js/config.js"></script>
+    <script src="/js/navbar.js"></script>
+    <script src="/js/proyecto.js"></script>
+    <script src="/js/busqueda.js"></script>
+</body>
+
+</html>

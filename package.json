@@ -1,0 +1,33 @@
+{
+  "name": "proyecto-tic",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx tsx backend/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santiagoerosa23/Proyecto-TIC.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/santiagoerosa23/Proyecto-TIC/issues"
+  },
+  "homepage": "https://github.com/santiagoerosa23/Proyecto-TIC#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.2.0",
+    "@types/sanitize-html": "^2.16.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "sanitize-html": "^2.17.7"
+  }
+}

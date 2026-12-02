@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de usuario - TIC EXPERIENCE</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/perfil.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+
+    <nav class="horizontal">
+        <section class="nav-izquierda">
+            <a href="index.html" class="inicio-link">
+                <img src="/Assets/logo.png" alt="Logo" class="logo">
+            </a>
+    
+            <section class="search-container horizontal">
+                <img src="/Assets/search.png" alt="Search Icon" class="search-icon">
+                <input type="text" placeholder="Busca un proyecto" class="search-input">
+            </section>
+        </section>
+    
+        <section class="nav-derecha">
+            <a class="navbar-guest boton navbar" href="login.html">Iniciar sesión</a>
+            <a class="mis-proyectos boton navbar" href="/perfil.html" hidden>Mis proyectos</a>
+            <div class="dropdown navbar-profile" hidden>
+                <button type="button" class="login-btn">
+                    <img src="/Assets/perfil.svg?v=2" alt="Perfil de usuario" class="login-img">
+                </button>
+    
+                <div class="dropdown-content">
+                    <div class="dropdown-header">
+                        <div class="usuario-icono-drpdw"></div>
+    
+                        <div class="info-drpdw">
+                            <span class="nombre-usuario">Nombre de usuario</span>
+                            <span class="uduario-@">@nombredeusuario</span>
+                        </div>
+                    </div>
+    
+                    <hr class="divisor-dropdown">
+    
+                    <a href="/perfil.html" class="perfil-dropdown">Ver perfil</a>
+                    <a href="login.html" class="cerrar-sesion-dropdown">Cerrar sesión</a>
+                </div>
+            </div>
+        </section>
+    </nav>
+    
+    <script src="/js/config.js"></script>
+    <script src="/js/navbar.js"></script>
+
+    <main class="perfil-container">
+
+        <section class="informacion-usuario">
+
+            <div class="foto-usuario">
+                <img id="fotoPerfil" src="/Assets/perfil.svg?v=2" alt="Foto de perfil">
+            </div>
+
+            <div class="datos-usuario">
+                <h1 class="nombre-perfil">
+                    <span id="nombrePerfil">Nombre de usuario</span>
+                    <span id="chipAdmin" class="chip-admin" hidden>Cuenta de Admin</span>
+                </h1>
+            </div>
+
+            <button class="boton-foto-perfil" id="botonFotoPerfil">
+                Subir foto de perfil
+            </button>
+            <input type="file" id="archivoFotoPerfil" accept="image/*" hidden>
+
+        </section>
+
+        <section class="proyectos">
+
+            <h2 class="publicados">Proyectos publicados</h2>
+
+            <div class="proyectos-publicados" id="proyectosPublicados"></div>
+
+        </section>
+
+        <section class="proyectos no-publicados">
+            <h2>Proyectos no publicados</h2>
+            <div class="lista-no-publicados" id="proyectosNoPublicados"></div>
+            <a class="boton crear-proyecto" href="/publicar.html">
+                Crear proyecto
+            </a>
+            <section class="seccion-admin panel-admin-perfil" hidden>
+                <h2>Administración</h2>
+                <section class="admin-grid">
+                    <div class="admin-column">
+                        <article class="admin-card">
+                            <div class="admin-card-titulo">
+                                <h2>Solicitudes</h2>
+                                <span id="cantidadSolicitudes">0</span>
+                            </div>
+                            <div id="listaSolicitudes" class="lista-admin"></div>
+                        </article>
+
+                        <article class="admin-card">
+                            <div class="admin-card-titulo">
+                                <h2>Mails anonimos</h2>
+                                <span id="cantidadMails">0</span>
+                            </div>
+                            <div id="listaMails" class="lista-admin"></div>
+                        </article>
+                    </div>
+
+                    <article class="admin-card">
+                        <div class="admin-card-titulo">
+                            <h2>Solicitudes de comentarios</h2>
+                            <span id="cantidadComentarios">0</span>
+                        </div>
+                        <div id="listaComentarios" class="lista-admin"></div>
+                    </article>
+
+                    <article class="admin-card">
+                        <div class="admin-card-titulo">
+                            <h2>Aprobados sin publicar</h2>
+                            <span id="cantidadAprobados">0</span>
+                        </div>
+                        <div id="listaAprobados" class="lista-admin"></div>
+                    </article>
+
+                    <article class="admin-card">
+                        <div class="admin-card-titulo">
+                            <h2>Usuarios</h2>
+                            <button class="boton-admin pequeno" id="botonCrearUsuarios">+</button>
+                        </div>
+                        <div id="listaUsuarios" class="lista-admin"></div>
+                    </article>
+                </section>
+            </section>
+
+        </section>
+
+        <div class="popup-fondo" id="popupAdmin" hidden>
+            <form class="popup-admin" id="formularioAdmin">
+                <h2 id="popupTitulo">Confirmar acción</h2>
+                <p id="popupTexto"></p>
+                <div id="camposPopup"></div>
+                <div class="popup-acciones">
+                    <button type="button" class="boton-admin secundario" id="botonCancelarPopup">Cancelar</button>
+                    <button type="submit" class="boton-admin" id="botonAceptarPopup">Aceptar</button>
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+    <footer>
+        <section class="footer-left">
+            <img src="/Assets/logo.png" alt="Logo" class="logo-footer">
+        </section>
+
+        <section class="footer-right">
+            <a
+                href="https://campus.ort.edu.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ort-link"
+            >
+                <img src="/Assets/ort-logo.png" alt="ORT Logo" class="ort-logo">
+            </a>
+
+            <a
+                href="https://www.instagram.com/ort.tic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="instagram-link"
+            >
+                <img
+                    src="/Assets/Instagram.svg"
+                    alt="Instagram"
+                    class="Instagram-logo"
+                >
+            </a>
+        </section>
+    </footer>
+
+    <script src="/js/perfil.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>
