@@ -1,23 +1,35 @@
-const form = document.getElementById("login");
+const formulario = document.getElementById("login");
+const usuario = document.getElementById("usuario");
+const password = document.getElementById("password");
 
-form.addEventListener("submit", async (event) => {
+formulario.addEventListener("submit", iniciarSesion);
+
+function iniciarSesion(event) {
     event.preventDefault();
-    const dni = form.usuario.value.trim();
 
-    const loginResultado = await fetch(`${API_BASE_URL}/login`, {
-        method: 'POST',
+    const dni = usuario.value;
+    const pass = password.value;
+
+    const datos = {
+        dni: dni,
+        pass: pass
+    };
+
+    fetch(API_URL + "/login", {
+        method: "POST",
         headers: {
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json"
         },
-        body: JSON.stringify({ dni, pass: form.password.value })
+        body: JSON.stringify(datos)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.token) {
+            localStorage.setItem("token", data.token);
+            console.log("Sesión iniciada correctamente");
+            window.location.href = "perfil.html";
+        } else {
+            console.log(data.error);
+        }
     });
-
-    const respuesta = await loginResultado.json();
-    if (loginResultado.ok) {
-    localStorage.setItem('token', respuesta.token);
-    sessionStorage.setItem('dniCuenta', dni);
-    window.location.href = '/';
-    } else {
-        alert(respuesta.error);
-    }
-})
+}
